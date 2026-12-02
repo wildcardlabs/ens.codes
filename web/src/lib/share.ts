@@ -5,16 +5,14 @@ import { SITE_HOST } from './config'
 import { fmtUsdc } from './format'
 
 /**
- * A claim code as a picture people can send: the ticket (value, code, where to redeem) with a QR of
- * its redeem link. Drawn on a canvas in the page's own fonts and colours, so it needs no server and
+ * A claim code as a picture people can send: the ticket (value and code) with a QR of its redeem
+ * link. Drawn on a canvas in the page's own fonts and colours, so it needs no server and
  * no image library.
  */
 
+/** The ticket ends 80px below the code strip, as its top sits above the wordmark. */
 const W = 1280
-const H = 840
-
-/** Printed on the picture. Always the real address, wherever the page is running. */
-const REDEEM_AT = `${SITE_HOST}/redeem`
+const H = 792
 
 const DISPLAY = '"Plus Jakarta Sans Variable", sans-serif'
 const SANS = '"Inter Variable", sans-serif'
@@ -28,7 +26,6 @@ function theme() {
     stone: v('--stone', '#f2ebe0'),
     heading: v('--heading', '#343433'),
     ink: v('--foreground', '#121212'),
-    caption: v('--caption', '#848281'),
     gold: v('--gold', '#ca9230'),
   }
 }
@@ -62,7 +59,7 @@ async function loadEnsMark(color: string): Promise<HTMLImageElement | null> {
 
 async function draw(code: string, amount: bigint): Promise<HTMLCanvasElement> {
   // Canvas text uses the page's fonts only once they have loaded at these weights.
-  await Promise.all([`600 44px ${DISPLAY}`, `500 150px ${DISPLAY}`, `600 30px ${SANS}`, `400 28px ${SANS}`, `500 40px ${MONO}`].map((f) => document.fonts.load(f)))
+  await Promise.all([`600 44px ${DISPLAY}`, `500 150px ${DISPLAY}`, `600 30px ${SANS}`, `500 40px ${MONO}`].map((f) => document.fonts.load(f)))
   const c = theme()
   const canvas = document.createElement('canvas')
   canvas.width = W
@@ -138,10 +135,6 @@ async function draw(code: string, amount: bigint): Promise<HTMLCanvasElement> {
   ctx.textAlign = 'center'
   ctx.fillText(code, (left + right) / 2, 636)
   ctx.letterSpacing = '0px'
-
-  ctx.fillStyle = c.caption
-  ctx.font = `400 28px ${SANS}`
-  ctx.fillText(`Redeem at ${REDEEM_AT}`, (left + right) / 2, 734)
   ctx.textAlign = 'start'
   return canvas
 }
