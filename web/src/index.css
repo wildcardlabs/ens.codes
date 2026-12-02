@@ -617,13 +617,6 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
-.voucher-foot {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1.2mm;
-  font-size: 6.2pt;
-  color: #6b6968;
-}
 
 @media print {
   .no-print {

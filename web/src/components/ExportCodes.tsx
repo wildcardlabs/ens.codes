@@ -7,7 +7,6 @@ import { Wordmark } from '@/components/ds/Wordmark'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { redeemLink } from '@/lib/code'
-import { SITE_HOST } from '@/lib/config'
 import { csvOf, type ExportItem, imagesZip } from '@/lib/export'
 import { fmtUsdc } from '@/lib/format'
 import { download } from '@/lib/share'
@@ -285,12 +284,7 @@ function VoucherSheet({ items, paper, layout }: { items: ExportItem[]; paper: Pa
                   </div>
                   <Qr value={redeemLink(item.code)} label={`QR code for ${item.code}`} className="voucher-qr" />
                 </div>
-                <div>
-                  <div className="voucher-code">{item.code}</div>
-                  <div className="voucher-foot">
-                    <span>Redeem at {SITE_HOST}/redeem</span>
-                  </div>
-                </div>
+                <div className="voucher-code">{item.code}</div>
               </div>
             ))}
           </div>
