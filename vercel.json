@@ -14,6 +14,19 @@
   },
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/((?!moved|favicon).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ens.codes"
+        }
+      ],
+      "destination": "/moved?from=/$1",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
