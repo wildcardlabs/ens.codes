@@ -1,5 +1,5 @@
 specVersion: 1.2.0
-description: ens.codes ClaimCodeVault events on Ethereum mainnet
+description: enscodes.com ClaimCodeVault events on Ethereum mainnet
 repository: https://github.com/wildcardlabs/ens.codes
 schema:
   file: ./schema.graphql

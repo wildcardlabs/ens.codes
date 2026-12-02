@@ -9,13 +9,13 @@ const NOW = 1_800_000_000
 const owner = privateKeyToAccount(generatePrivateKey())
 const stranger = privateKeyToAccount(generatePrivateKey())
 
-const door = (over: Partial<Door> = {}): Door => ({ chainId: 11155111, admin: owner.address, host: 'ens.codes', origins: ['https://ens.codes'], now: NOW, ...over })
+const door = (over: Partial<Door> = {}): Door => ({ chainId: 11155111, admin: owner.address, host: 'enscodes.com', origins: ['https://enscodes.com'], now: NOW, ...over })
 
 type Fields = Partial<Parameters<typeof createSiweMessage>[0]>
 async function signIn(account = owner, over: Fields = {}) {
   const message = createSiweMessage({
-    domain: 'ens.codes',
-    uri: 'https://ens.codes',
+    domain: 'enscodes.com',
+    uri: 'https://enscodes.com',
     address: account.address,
     chainId: 11155111,
     version: '1',
@@ -46,7 +46,7 @@ test('anyone else is refused', async () => {
 test('a sign-in for another page, chain, purpose or time is refused', async () => {
   await refused(await signIn(owner, { domain: 'evil.example', uri: 'https://evil.example' }), door(), 401)
   await refused(await signIn(owner, { uri: 'https://evil.example' }), door(), 401)
-  await refused(await signIn(owner, { domain: 'evil.example', uri: 'https://evil.example' }), door({ origins: [], host: 'ens.codes' }), 401)
+  await refused(await signIn(owner, { domain: 'evil.example', uri: 'https://evil.example' }), door({ origins: [], host: 'enscodes.com' }), 401)
   await refused(await signIn(owner, { chainId: 1 }), door(), 401)
   await refused(await signIn(owner, { statement: 'Unlock the codes bought with this wallet. This is free and does not move any funds.' }), door(), 401)
   await refused(await signIn(owner, { expirationTime: new Date((NOW - 1) * 1000), issuedAt: new Date((NOW - 3600) * 1000) }), door(), 401)

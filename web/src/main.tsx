@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './index.css'
+import { hideFromSearch, Moved, OLD_HOSTS } from './pages/Moved'
 
 /**
  * The site never runs inside another page. The response headers already refuse framing
@@ -19,7 +20,11 @@ function framed(): boolean {
 
 const root = document.getElementById('root')!
 if (framed()) {
-  root.textContent = 'ens.codes does not run inside another page. Open it directly.'
+  root.textContent = 'enscodes.com does not run inside another page. Open it directly.'
+} else if (OLD_HOSTS.includes(location.hostname)) {
+  // The old address: only the note that the site has moved, never the app (see pages/Moved.tsx).
+  hideFromSearch()
+  createRoot(root).render(<Moved />)
 } else {
   // On the landing, buy and redeem pages the root already holds the page as built HTML; the app draws over it.
   createRoot(root).render(

@@ -13,7 +13,7 @@ function ShareImage() {
     <div className="relative h-[630px] w-[1200px] overflow-hidden bg-[#171717]">
       <div className="absolute left-[72px] top-[62px] flex items-center gap-[0.36em] font-display text-[32px] font-semibold leading-none tracking-[-0.02em] text-white">
         <Mark className="h-[1.3em] translate-y-[0.125em]" />
-        <span className="translate-y-px">ens.codes</span>
+        <span className="translate-y-px">enscodes.com</span>
       </div>
       <div className="absolute left-[72px] top-[196px] w-[600px]">
         <h1 className="font-display text-[80px] font-medium leading-[84px] tracking-[-0.045em] text-white">Renewals you can hand over.</h1>
@@ -24,7 +24,7 @@ function ShareImage() {
         <Bean size={120} className="absolute -bottom-16 -right-12 z-10 rotate-6" />
         <Star size={30} className="absolute -top-12 right-8 text-yellow" />
         <Spark size={26} className="absolute -bottom-12 left-6 text-sky" />
-        <CodeTicket amount={10_000000n} qr="https://ens.codes" shimmer={false} />
+        <CodeTicket amount={10_000000n} qr="https://enscodes.com" shimmer={false} />
       </div>
     </div>
   )

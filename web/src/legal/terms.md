@@ -4,13 +4,13 @@ Last updated: November 16, 2026
 
 ## 1. Agreement
 
-These Terms are an agreement between you and Namepass LLC, a Wyoming limited liability company ("Namepass", "we", "us"). They govern your use of ens.codes and the claim-code service offered through it (the "Service"). By using the Service you agree to these Terms. If you do not agree, do not use the Service.
+These Terms are an agreement between you and Namepass LLC, a Wyoming limited liability company ("Namepass", "we", "us"). They govern your use of enscodes.com and the claim-code service offered through it (the "Service"). By using the Service you agree to these Terms. If you do not agree, do not use the Service.
 
 **Section 15 sets how disputes are handled: in Wyoming courts, on an individual basis, without a jury.**
 
 ## 2. The Service
 
-ens.codes is an interface to a smart contract on Ethereum (the "Vault"). A buyer pays USDC into the Vault and receives one or more claim codes ("Codes"). A Code can be redeemed once to pay for renewing .eth names through the Ethereum Name Service ("ENS").
+enscodes.com is an interface to a smart contract on Ethereum (the "Vault"). A buyer pays USDC into the Vault and receives one or more claim codes ("Codes"). A Code can be redeemed once to pay for renewing .eth names through the Ethereum Name Service ("ENS").
 
 The Service is non-custodial. We never hold the value on a Code. That value is held by the Vault, which releases it only to pay for an ENS renewal or to return it to the wallet that bought the Code. We cannot withdraw, redirect or recover it.
 
@@ -90,7 +90,7 @@ You are responsible for any taxes that apply to your use of the Service.
 
 ## 12. Intellectual property
 
-The site, its content, and the ens.codes name and logos belong to Namepass or its licensors. You may use the site for its intended purpose. Source code that we publish under an open-source licence is governed by that licence. Third-party names and marks, including ENS, belong to their owners.
+The site, its content, and the enscodes.com name and logos belong to Namepass or its licensors. You may use the site for its intended purpose. Source code that we publish under an open-source licence is governed by that licence. Third-party names and marks, including ENS, belong to their owners.
 
 ## 13. Disclaimers
 

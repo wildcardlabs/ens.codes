@@ -101,7 +101,7 @@ async function draw(code: string, amount: bigint): Promise<HTMLCanvasElement> {
   ctx.restore()
   ctx.fillStyle = c.heading
   ctx.font = `600 44px ${DISPLAY}`
-  ctx.fillText('ens.codes', left + 76 + 10, 146)
+  ctx.fillText(SITE_HOST, left + 76 + 10, 146)
 
   const ens = await ensMark(c.heading)
   if (ens) ctx.drawImage(ens, right - 42, 106, 42, (42 * 231) / 202)

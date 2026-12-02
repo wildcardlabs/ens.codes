@@ -2,7 +2,7 @@
 
 Last updated: November 16, 2026
 
-This policy explains what Namepass LLC ("Namepass", "we", "us") does with information when you use ens.codes (the "Service").
+This policy explains what Namepass LLC ("Namepass", "we", "us") does with information when you use enscodes.com (the "Service").
 
 ## 1. What we collect
 

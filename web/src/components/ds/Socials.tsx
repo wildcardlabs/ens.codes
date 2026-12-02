@@ -17,8 +17,8 @@ export function XMark({ className }: { className?: string }) {
 /** The project's two profiles, as icons: X and GitHub. They take the text colour around them. */
 export function Socials({ className }: { className?: string }) {
   const items = [
-    { href: X_URL, label: 'ens.codes on X', path: X, size: 'size-[15px]' },
-    { href: GITHUB_URL, label: 'ens.codes on GitHub', path: GITHUB, size: 'size-[17px]' },
+    { href: X_URL, label: 'enscodes.com on X', path: X, size: 'size-[15px]' },
+    { href: GITHUB_URL, label: 'enscodes.com on GitHub', path: GITHUB, size: 'size-[17px]' },
   ]
   return (
     <span className={cn('inline-flex items-center gap-4', className)}>
