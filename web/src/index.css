@@ -6,6 +6,37 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
+/*
+ * Stand-ins while the web fonts load: Arial and Courier New, scaled to the web fonts' average letter
+ * width, height and depth, so the swap changes the letter shapes but not the line lengths or heights.
+ * Measured in the browser against the shipped font files (Plus Jakarta Sans at 500, the others at 400).
+ * The fonts are preloaded too (vite.config.ts), so on most connections these never show.
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.1%;
+  ascent-override: 96.92%;
+  descent-override: 20.73%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.48%;
+  ascent-override: 90.16%;
+  descent-override: 22.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30.01%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -166,11 +197,11 @@
   --color-purple: var(--purple);
   --color-red: var(--red);
 
-  --font-display: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: var(--font-display);
-  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* Claim codes need a mono face so 0/O and 1/I stay distinct. */
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;
