@@ -80,7 +80,7 @@ export const VAULT_DOMAIN = {
 } as const
 
 /** The site's public address, as printed on pages and on downloaded tickets. */
-export const SITE_HOST = 'ens.codes'
+export const SITE_HOST = 'enscodes.com'
 
 /**
  * WalletConnect, for wallets on another device (a phone wallet with the site open on a computer) or

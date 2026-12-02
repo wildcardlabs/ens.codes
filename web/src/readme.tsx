@@ -73,7 +73,7 @@ function Banner() {
     <div className="relative h-[500px] w-[1200px] overflow-hidden rounded-[28px] bg-[var(--pill)] dark:bg-[#1f1e24]">
       <div className="absolute left-[72px] top-[60px] flex items-center gap-[0.36em] font-display text-[30px] font-semibold leading-none tracking-[-0.02em] text-heading">
         <Mark className="h-[1.3em] translate-y-[0.125em] text-gold" />
-        <span className="translate-y-px">ens.codes</span>
+        <span className="translate-y-px">enscodes.com</span>
       </div>
       <div className="absolute left-[72px] top-[164px] w-[600px]">
         <h1 className="font-display text-[76px] font-medium leading-[80px] tracking-[-0.045em] text-heading">Renewals you can hand over.</h1>
@@ -86,7 +86,7 @@ function Banner() {
         <Bean size={112} className="absolute -bottom-14 -right-10 z-10 rotate-6" />
         <Star size={28} className="absolute -top-11 right-8 text-yellow" />
         <Spark size={24} className="absolute -bottom-11 left-6 text-sky" />
-        <CodeTicket amount={10_000000n} qr="https://ens.codes" shimmer={false} />
+        <CodeTicket amount={10_000000n} qr="https://enscodes.com" shimmer={false} />
       </div>
     </div>
   )

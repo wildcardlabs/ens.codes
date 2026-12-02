@@ -7,7 +7,7 @@ import { CodeTicket } from '@/components/ds/CodeTicket'
 import { Eyebrow, Field, type Hue, Panel, Rule, SplitBar, StatusPill, TickList, Token, Wrap } from '@/components/ds/primitives'
 import { Socials } from '@/components/ds/Socials'
 import { Bean, Coin, Key, Spark, Star, Vault } from '@/components/ds/stickers'
-import { EnsMark, Mark, Wordmark, WORDMARK_IN_HEADER } from '@/components/ds/Wordmark'
+import { EnsMark, Logo, LOGO_IN_HEADER, Mark } from '@/components/ds/Wordmark'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useCopyFeedback } from '@/hooks/use-copy-feedback'
@@ -34,8 +34,9 @@ export default function Home({ go, onCode }: { go: Go; onCode: (code: string) =>
       <header className="sticky top-0 z-20 bg-background">
         <Wrap>
           <nav className="flex h-[72px] items-center gap-5">
-            <Nav to="home" go={go} className={WORDMARK_IN_HEADER}>
-              <Wordmark />
+            <Nav to="home" go={go} className={LOGO_IN_HEADER}>
+              <Logo />
+              <span className="sr-only">enscodes.com home</span>
             </Nav>
             <Nav to="codes" go={go} className="ml-auto whitespace-nowrap text-[15px] font-medium text-heading transition-colors duration-200 hover:text-foreground/70">
               My codes

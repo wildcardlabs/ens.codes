@@ -4,7 +4,7 @@
  */
 
 /** What the wallet is shown when signing in. The page signs exactly this; the server refuses anything else. */
-export const SIGN_IN_STATEMENT = 'Sign in to the ens.codes dashboard. This is free and does not move any funds.'
+export const SIGN_IN_STATEMENT = 'Sign in to the enscodes.com dashboard. This is free and does not move any funds.'
 /** The longest a sign-in may last, in seconds. */
 export const MAX_SESSION = 7 * 24 * 60 * 60
 

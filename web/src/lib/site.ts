@@ -3,8 +3,8 @@
  * and the questions on the landing page. Nothing here imports anything, because the build reads it
  * too (vite.config.ts writes these into each page's HTML) and the app uses it once it is running.
  */
-export const SITE_URL = 'https://ens.codes'
-export const SITE_NAME = 'ens.codes'
+export const SITE_URL = 'https://enscodes.com'
+export const SITE_NAME = 'enscodes.com'
 
 /** Where else the project lives. */
 export const GITHUB_URL = 'https://github.com/wildcardlabs/ens.codes'

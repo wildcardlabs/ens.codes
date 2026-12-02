@@ -5,7 +5,7 @@ import { useWallet } from '@/lib/wallet'
 import { Wrap } from './ds/primitives'
 import { Socials } from './ds/Socials'
 import { Key } from './ds/stickers'
-import { Wordmark, WORDMARK_IN_HEADER } from './ds/Wordmark'
+import { Logo, LOGO_IN_HEADER } from './ds/Wordmark'
 import { WalletChoices, WalletMenu } from './wallet'
 import { useState } from 'react'
 
@@ -32,8 +32,8 @@ export function AppShell({ page, go, children }: { page: Page; go: Go; children:
       <header className="no-print sticky top-0 z-20 bg-background">
         <Wrap>
           <div className="flex h-[72px] items-center gap-4">
-            <a href="/" onClick={link('home')} aria-label="ens.codes home" className={WORDMARK_IN_HEADER}>
-              <Wordmark />
+            <a href="/" onClick={link('home')} aria-label="enscodes.com home" className={LOGO_IN_HEADER}>
+              <Logo />
             </a>
             <nav className="ml-2 hidden items-center gap-1 sm:flex" aria-label="App">
               <Tabs page={page} link={link} />

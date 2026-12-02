@@ -18,9 +18,9 @@ export class PasskeyError extends Error {
   }
 }
 
-const UNAVAILABLE = 'Passkeys don’t work in this browser. Open ens.codes in Safari or Chrome to buy; your wallet can still pay from there.'
+const UNAVAILABLE = 'Passkeys don’t work in this browser. Open enscodes.com in Safari or Chrome to buy; your wallet can still pay from there.'
 const UNSUPPORTED = 'This passkey can’t keep codes. Use a passkey saved in iCloud Keychain, Google Password Manager or 1Password.'
-const CANCELLED = 'No passkey was used. If you haven’t made one for ens.codes yet, create one.'
+const CANCELLED = 'No passkey was used. If you haven’t made one for enscodes.com yet, create one.'
 
 /** Whether this browser has passkeys at all. In-app wallet browsers often don't. */
 export const passkeysAvailable = () => typeof window !== 'undefined' && window.isSecureContext && typeof window.PublicKeyCredential === 'function'
@@ -99,7 +99,7 @@ export async function passkeySecret(salt: Uint8Array<ArrayBuffer>, only?: ArrayB
 }
 
 /**
- * Make a passkey for ens.codes. Some passkey managers return the secret for `salt` right away; the
+ * Make a passkey for enscodes.com. Some passkey managers return the secret for `salt` right away; the
  * rest only say PRF is on, and the secret takes a second step with the new passkey (`id`).
  */
 export async function createPasskey(salt: Uint8Array<ArrayBuffer>): Promise<{ secret: Uint8Array | null; id: ArrayBuffer }> {
@@ -108,7 +108,7 @@ export async function createPasskey(salt: Uint8Array<ArrayBuffer>): Promise<{ se
   try {
     cred = (await navigator.credentials.create({
       publicKey: {
-        rp: { id: rpId(), name: 'ens.codes' },
+        rp: { id: rpId(), name: 'enscodes.com' },
         // The name is what passkey managers list it under; the id only has to be unique.
         user: { id: random(16), name: 'Claim codes', displayName: 'Claim codes' },
         challenge: random(32),

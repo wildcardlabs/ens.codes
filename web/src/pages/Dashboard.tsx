@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from 'rec
 import { toast } from 'sonner'
 import { type Address, formatGwei, parseEther } from 'viem'
 import { Rows, SplitBar, StatusPill, Wrap } from '@/components/ds/primitives'
-import { Mark, Wordmark } from '@/components/ds/Wordmark'
+import { Logo } from '@/components/ds/Wordmark'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -121,7 +121,7 @@ export default function Dashboard() {
   return (
     <div className="grid min-h-dvh place-items-center px-5 py-16">
       <div className="w-full max-w-[380px]">
-        <Wordmark className="text-[20px]" />
+        <Logo className="h-[34px]" />
         <h1 className="t-page mt-8">Dashboard.</h1>
         {session ? (
           state === 'unavailable' ? (
@@ -187,12 +187,11 @@ function Board({ stats, session, refresh, leave }: { stats: Stats; session: Sess
       <header className="sticky top-0 z-20 bg-background">
         <Wrap className="max-w-[1240px]">
           <div className="flex h-[64px] items-center gap-3">
-            {/* The wordmark, taken apart: its name, "Dashboard" and the network sit on one baseline. */}
-            <div className="flex items-center gap-[0.36em] text-[18px] text-heading">
-              <Mark className="h-[1.3em] translate-y-[0.125em]" />
+            {/* The logo, then "Dashboard" and the network on one baseline. */}
+            <div className="flex items-center gap-3 text-heading">
+              <Logo className="h-[26px]" />
               <div className="flex translate-y-px items-baseline gap-2.5">
-                <span className="font-display leading-none font-semibold tracking-[-0.02em]">ens.codes</span>
-                <span className="text-[15px] leading-none font-medium text-caption">Dashboard</span>
+                <span className="text-[15px] leading-none font-medium text-heading">Dashboard</span>
                 <span className="hidden text-[13px] leading-none text-caption sm:inline">· {chain.name}</span>
               </div>
             </div>

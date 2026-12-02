@@ -1,12 +1,12 @@
-<a href="https://ens.codes">
+<a href="https://enscodes.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.png">
-    <img alt="ens.codes: renewals you can hand over. Claim codes for ENS renewals." src=".github/readme/banner-light.png" width="100%">
+    <img alt="enscodes.com: renewals you can hand over. Claim codes for ENS renewals." src=".github/readme/banner-light.png" width="100%">
   </picture>
 </a>
 
 <p align="center">
-  <a href="https://ens.codes"><b>ens.codes</b></a>
+  <a href="https://enscodes.com"><b>enscodes.com</b></a>
   &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a>
   &nbsp;·&nbsp;
@@ -25,7 +25,7 @@
 
 <br>
 
-**ens.codes** turns USDC into claim codes for ENS renewals. Buy a code, hand it to anyone, and
+**enscodes.com** turns USDC into claim codes for ENS renewals. Buy a code, hand it to anyone, and
 they use it to renew any `.eth` name.
 
 <br>
