@@ -7,10 +7,11 @@ export type EnsProfile = { name: string; avatar: string | null }
 const API = 'https://api.resolvio.xyz/ens/v2/reverse'
 
 /**
- * Avatars always load from ENS's avatar service by name, whatever the record points to (another host,
- * ipfs://, an NFT). It answers with the image itself, so the CSP's img-src can name that one host.
+ * Avatars always load from the ENS metadata service by name, whatever the record points to (another
+ * host, ipfs://, an NFT): it resolves the record and answers with the image itself, so the CSP's
+ * img-src can name that one host. (euc.li only holds avatars uploaded to it, not the rest.)
  */
-const avatarUrl = (name: string) => `https://euc.li/${encodeURIComponent(name)}`
+const avatarUrl = (name: string) => `https://metadata.ens.domains/mainnet/avatar/${encodeURIComponent(name)}`
 
 /** One request per address per visit; failures resolve to null so the address is shown instead. */
 const cache = new Map<string, Promise<EnsProfile | null>>()
