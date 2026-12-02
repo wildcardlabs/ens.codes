@@ -81,6 +81,27 @@ function pageHeads(): Plugin {
   }
 }
 
+/**
+ * Start the three Latin font files downloading with the HTML, not after the CSS that names them has
+ * arrived. Without this the first paint uses the fallback fonts and the text visibly changes face and
+ * size a few hundred milliseconds later. The tags go into index.html, which every page is copied from.
+ */
+function fontPreloads(): Plugin {
+  const FONT = /^assets\/(plus-jakarta-sans|inter|jetbrains-mono)-latin-wght-normal-[\w-]+\.woff2$/
+  return {
+    name: 'ens-codes-font-preloads',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const files = Object.keys(ctx.bundle ?? {}).filter((f) => FONT.test(f))
+        if (files.length !== 3) throw new Error(`Expected 3 Latin font files to preload, found ${files.length}: ${files.join(', ')}`)
+        return files.map((f) => ({ tag: 'link', attrs: { rel: 'preload', href: `/${f}`, as: 'font', type: 'font/woff2', crossorigin: '' }, injectTo: 'head' as const }))
+      },
+    },
+  }
+}
+
 /** Draw the prerendered pages to HTML, by loading the app's own code the way the dev server would. */
 async function drawPages(root: string, mode: string): Promise<Partial<Record<PageKey, string>>> {
   const server = await createServer({
@@ -117,7 +138,7 @@ export default defineConfig(({ mode }) => {
     if (!env.VITE_RPC_URL || /127\.0\.0\.1|localhost/.test(env.VITE_RPC_URL)) throw new Error('Set VITE_RPC_URL to a public RPC in Vercel before deploying.')
   }
   return {
-    plugins: [react(), tailwindcss(), pageHeads(), devApi(loadEnv(mode, __dirname, 'VITE_'))],
+    plugins: [react(), tailwindcss(), pageHeads(), fontPreloads(), devApi(loadEnv(mode, __dirname, 'VITE_'))],
     resolve: { alias: { '@': path.resolve(__dirname, './src') } },
     // The dashboard shares its types and sign-in wording with the server function.
     server: { fs: { allow: [searchForWorkspaceRoot(__dirname), path.resolve(__dirname, '../api/_lib')] } },
