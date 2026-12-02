@@ -7,7 +7,7 @@ export const SITE_URL = 'https://enscodes.com'
 export const SITE_NAME = 'enscodes.com'
 
 /** Where else the project lives. */
-export const GITHUB_URL = 'https://github.com/wildcardlabs/ens.codes'
+export const GITHUB_URL = 'https://github.com/wildcardlabs/enscodes.com'
 export const X_HANDLE = 'enscodes'
 export const X_URL = `https://x.com/${X_HANDLE}`
 
